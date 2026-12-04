@@ -1,18 +1,18 @@
 {
-  "version": "0.1.1",
-  "description": "Portable VFS abstraction, 25+ read-only filesystem/container backends & Windows ProjFS / Linux FUSE3 CLI (pure MIT).",
-  "homepage": "https://github.com/plyfs/plyfs",
+  "version": "0.2.0",
+  "description": "Mount archives, disk images, Android ROMs & compressed libraries like folders on Windows (ProjFS/Dokany/WinFsp) & Linux (FUSE3) \u2014 pure MIT core.",
+  "homepage": "https://plyfs.github.io",
   "license": "MIT",
   "architecture": {
     "64bit": {
-      "url": "https://github.com/plyfs/plyfs/releases/download/v0.1.1/plyfs-windows-x64-mit-0.1.1.zip",
-      "hash": "6ce61a4b1060dd666cd29c7f8e367faa29174f1c2553f00e7c0677910437308e"
+      "url": "https://github.com/plyfs/plyfs/releases/download/v0.2.0/plyfs-windows-x64-mit-0.2.0.zip",
+      "hash": "efcf2f770bbbbd996d0f2f60fc07e1b70eed59e0073b559de6b0927c04543c1e"
     }
   },
   "bin": [
     "bin/plyfs.exe"
   ],
-  "notes": "Run 'plyfs doctor' to verify Client-ProjFS readiness. Full GPL build (plyfs-windows-x64-full-gpl-0.1.1.zip) and optional copyleft plugins (plyfs-plugins-gpl-windows-x64-0.1.1.zip) are published separately.",
+  "notes": "Run 'plyfs doctor' to verify Client-ProjFS readiness. Full GPLv3 bundle with bundled static dwarfs.dll & Dokany zero-write frontend (plyfs-windows-x64-full-gpl-0.2.0.zip) is published separately on GitHub Releases.",
   "checkver": "github",
   "autoupdate": {
     "architecture": {
