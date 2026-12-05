@@ -1,18 +1,19 @@
 {
-  "version": "0.2.0",
-  "description": "Mount archives, disk images, Android ROMs & compressed libraries like folders on Windows (ProjFS/Dokany/WinFsp) & Linux (FUSE3) \u2014 pure MIT core.",
+  "version": "0.2.1",
+  "description": "Mount archives, disk images, SFTP/SSHFS, Android ROMs & compressed libraries like folders on Windows (Dokany/ProjFS/WinFsp) & Linux (FUSE3) \u2014 pure MIT core.",
   "homepage": "https://plyfs.github.io",
   "license": "MIT",
   "architecture": {
     "64bit": {
-      "url": "https://github.com/plyfs/plyfs/releases/download/v0.2.0/plyfs-windows-x64-mit-0.2.0.zip",
-      "hash": "efcf2f770bbbbd996d0f2f60fc07e1b70eed59e0073b559de6b0927c04543c1e"
+      "url": "https://github.com/plyfs/plyfs/releases/download/v0.2.1/plyfs-windows-x64-mit-0.2.1.zip",
+      "hash": "21fe6d7fc58104fbfd0aa75e8b80225f12836e69c46e1348764b0880b725807a"
     }
   },
   "bin": [
-    "bin/plyfs.exe"
+    "bin/plyfs.exe",
+    "bin/plyfs-sshfs.exe"
   ],
-  "notes": "Run 'plyfs doctor' to verify Client-ProjFS readiness. Full GPLv3 bundle with bundled static dwarfs.dll & Dokany zero-write frontend (plyfs-windows-x64-full-gpl-0.2.0.zip) is published separately on GitHub Releases.",
+  "notes": "Run 'plyfs doctor' to verify Client-ProjFS readiness, or 'plyfs sshfs user@host:/path X:' for driverless SFTP mounting. Full GPLv3 bundle with bundled static dwarfs.dll & Dokany zero-write frontend (plyfs-windows-x64-full-gpl-0.2.1.zip) is published separately on GitHub Releases.",
   "checkver": "github",
   "autoupdate": {
     "architecture": {
