@@ -1,12 +1,12 @@
 {
-  "version": "0.5.4",
+  "version": "0.5.6",
   "description": "Portable VFS abstraction, 25+ read-only/writable filesystem, container & SFTP backends, CowGit CoW Git sandboxes & Windows ProjFS / Dokany / Linux FUSE3 CLI (pure MIT).",
   "homepage": "https://github.com/plyfs/plyfs",
   "license": "MIT",
   "architecture": {
     "64bit": {
-      "url": "https://github.com/plyfs/plyfs/releases/download/v0.5.4/plyfs-windows-x64-mit-0.5.4.zip",
-      "hash": "81af68154526a3941350325e5f367ec894ee33c30b9175098d14b8d7145a33e8"
+      "url": "https://github.com/plyfs/plyfs/releases/download/v0.5.6/plyfs-windows-x64-mit-0.5.6.zip",
+      "hash": "4f848916ab4668a5f512f1f63c45898056a3be63f5bd356c4bfb1c4a57986e7a"
     }
   },
   "bin": [
@@ -14,9 +14,10 @@
     "bin/plyfs-sshfs.exe",
     "bin/cowgit.exe",
     "bin/git-cow.exe",
-    "bin/plyfs-rescue.exe"
+    "bin/plyfs-rescue.exe",
+    "bin/plyfs-env.exe"
   ],
-  "notes": "Run 'plyfs doctor' to verify Client-ProjFS readiness. Full GPL build (plyfs-windows-x64-full-gpl-0.5.4.zip) and optional copyleft plugins (plyfs-plugins-gpl-windows-x64-0.5.4.zip) are published separately.",
+  "notes": "Run 'plyfs doctor' to verify Client-ProjFS readiness. Full GPL build (plyfs-windows-x64-full-gpl-0.5.6.zip) and optional copyleft plugins (plyfs-plugins-gpl-windows-x64-0.5.6.zip) are published separately.",
   "checkver": "github",
   "autoupdate": {
     "architecture": {
