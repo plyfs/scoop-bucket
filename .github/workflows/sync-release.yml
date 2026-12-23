@@ -1,0 +1,77 @@
+name: Sync PlyFS Scoop Manifest
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release tag (e.g. v0.5.7); leave empty for latest"
+        required: false
+        default: ""
+  schedule:
+    - cron: "*/30 * * * *"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-plyfs-scoop
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch latest PlyFS release and update bucket/plyfs.json
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          INPUT_TAG: ${{ inputs.tag }}
+        run: |
+          set -euo pipefail
+          TAG="$INPUT_TAG"
+          if [ -z "$TAG" ]; then
+            TAG=$(gh release view -R plyfs/plyfs --json tagName --jq '.tagName // empty' 2>/dev/null || true)
+          fi
+          if [ -z "$TAG" ]; then
+            echo "No release found; exiting cleanly."
+            exit 0
+          fi
+          VER="${TAG#v}"
+          ZIP_NAME="plyfs-windows-x64-mit-${VER}.zip"
+          TMP=$(mktemp -d)
+          gh release download "$TAG" -R plyfs/plyfs -D "$TMP" -p "${ZIP_NAME}.sha256" || {
+            echo "${ZIP_NAME}.sha256 not yet published for $TAG; skipping."
+            exit 0
+          }
+          HASH=$(awk '{print tolower($1)}' "$TMP/${ZIP_NAME}.sha256" | head -n1)
+          python3 - "$VER" "$HASH" << 'PYEOF'
+          import json, sys
+          from pathlib import Path
+
+          ver, sha = sys.argv[1], sys.argv[2]
+          p = Path("bucket/plyfs.json")
+          data = json.loads(p.read_text(encoding="utf-8"))
+          data["version"] = ver
+          data["architecture"]["64bit"]["url"] = f"https://github.com/plyfs/plyfs/releases/download/v{ver}/plyfs-windows-x64-mit-{ver}.zip"
+          data["architecture"]["64bit"]["hash"] = sha
+          bins = data.get("bin", [])
+          if "bin/plyfs-env.exe" not in bins:
+              bins.append("bin/plyfs-env.exe")
+              data["bin"] = bins
+          data["notes"] = f"Run 'plyfs doctor' to verify Client-ProjFS readiness. Full GPL build (plyfs-windows-x64-full-gpl-{ver}.zip) and optional copyleft plugins (plyfs-plugins-gpl-windows-x64-{ver}.zip) are published separately."
+          p.write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8")
+          print(f"Updated bucket/plyfs.json to {ver}")
+          PYEOF
+      - name: Commit and push if changed
+        run: |
+          set -euo pipefail
+          if [ -z "$(git status --porcelain bucket/plyfs.json)" ]; then
+            echo "bucket/plyfs.json already up to date."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          VER=$(python3 -c 'import json; print(json.load(open("bucket/plyfs.json"))["version"])')
+          git add bucket/plyfs.json
+          git commit -m "chore(bucket): auto-sync plyfs to v${VER}"
+          git push origin HEAD:main
